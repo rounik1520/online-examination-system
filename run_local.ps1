@@ -7,16 +7,29 @@ $tomcatVersion = "9.0.87"
 $tomcatUrl = "https://archive.apache.org/dist/tomcat/tomcat-9/v$tomcatVersion/bin/apache-tomcat-$tomcatVersion-windows-x64.zip"
 
 Write-Host "Initializing MySQL database..."
-$mysqlExe = "C:\Program Files\MySQL\MySQL Workbench 8.0 CE\mysql.exe"
-if (Test-Path $mysqlExe) {
-    # Create the database if it doesn't exist
-    & $mysqlExe -u root -proot -e "CREATE DATABASE IF NOT EXISTS online_exam_system;" 2>&1 | Out-Null
-    # Import the schema
-    # Use powershell syntax to pipe the file into mysql
-    cmd /c "$mysqlExe -u root -proot online_exam_system < `"$workspace\schema.sql`" 2>nul"
-    Write-Host "Database initialized successfully."
+$mysqlDir = "$workspace\mariadb-10.11.7-winx64"
+$mysqldExe = "$mysqlDir\bin\mysqld.exe"
+$mysqlExe = "$mysqlDir\bin\mysql.exe"
+
+if (Test-Path $mysqlDir) {
+    $mysqldProcess = Get-Process mysqld -ErrorAction SilentlyContinue
+    if (-not $mysqldProcess) {
+        Write-Host "Starting MariaDB server..."
+        Start-Process -FilePath $mysqldExe -ArgumentList "--console" -WindowStyle Minimized
+        Start-Sleep -Seconds 5
+    } else {
+        Write-Host "MariaDB server is already running."
+    }
+
+    if (Test-Path $mysqlExe) {
+        # Create the database if it doesn't exist
+        & $mysqlExe -u root -proot -e "CREATE DATABASE IF NOT EXISTS online_exam_system;" 2>&1 | Out-Null
+        # Import the schema
+        cmd /c "$mysqlExe -u root -proot online_exam_system < `"$workspace\schema.sql`" 2>nul"
+        Write-Host "Database initialized successfully."
+    }
 } else {
-    Write-Host "WARNING: Could not find mysql.exe at $mysqlExe. You must manually import schema.sql into your database."
+    Write-Host "WARNING: Portable MariaDB setup not found at $mysqlDir. Please run install_mysql.ps1 first."
 }
 
 Write-Host "Checking for Tomcat..."
