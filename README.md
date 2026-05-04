@@ -48,15 +48,15 @@ This diagram illustrates how a user request (like submitting an exam) is process
 
 ```mermaid
 graph TD
-    User((User/Student)) -->|HTTP Request| WebInterface[JSP/HTML Interface]
-    WebInterface -->|Action/Form Submit| Servlet[Java Servlet Controller]
-    Servlet -->|Validation & Logic| Logic{Business Logic}
-    Logic -->|CRUD Operations| JDBC[JDBC / DBConnection]
-    JDBC -->|SQL Query| MySQL[(MySQL Database)]
-    MySQL -->|ResultSet| JDBC
-    JDBC -->|Data Objects| Servlet
-    Servlet -->|Forward/Redirect| WebInterface
-    WebInterface -->|Rendered View| User
+    User((User/Student)) -->|"HTTP Request"| WebInterface[JSP/HTML Interface]
+    WebInterface -->|"Action/Form Submit"| Servlet[Java Servlet Controller]
+    Servlet -->|"Validation & Logic"| Logic{Business Logic}
+    Logic -->|"CRUD Operations"| JDBC["JDBC / DBConnection"]
+    JDBC -->|"SQL Query"| MySQL[(MySQL Database)]
+    MySQL -->|"ResultSet"| JDBC
+    JDBC -->|"Data Objects"| Servlet
+    Servlet -->|"Forward/Redirect"| WebInterface
+    WebInterface -->|"Rendered View"| User
 ```
 
 ### 📝 2. Exam Lifecycle Workflow
@@ -72,12 +72,12 @@ sequenceDiagram
     T->>DB: Create Exam & Add Questions
     A->>DB: Approve Student Registration
     T->>DB: Assign Exam to Student
-    S->>T: Log in & View Assigned Exams
-    S->>DB: Start Exam (Fetch Questions)
-    S->>DB: Submit Exam (Auto-Evaluation)
-    DB->>DB: Calculate Score & Save Result
-    S->>DB: View Results & Performance History
-    T->>DB: View Class Performance Analytics
+    S->>T: "Log in & View Assigned Exams"
+    S->>DB: "Start Exam (Fetch Questions)"
+    S->>DB: "Submit Exam (Auto-Evaluation)"
+    DB->>DB: "Calculate Score & Save Result"
+    S->>DB: "View Results & Performance History"
+    T->>DB: "View Class Performance Analytics"
 ```
 
 ### 🧮 3. Automated Result Calculation Logic
@@ -88,13 +88,13 @@ flowchart LR
     Start([Submit Exam]) --> Fetch[Fetch Correct Answers from DB]
     Fetch --> Loop{For Each Question}
     Loop --> Compare[Compare Student Choice vs Correct Option]
-    Compare -- Match --> AddScore[Add Marks + Increment Correct Count]
-    Compare -- Mismatch --> IncWrong[Increment Wrong Count]
+    Compare -- Match --> AddScore["Add Marks + Increment Correct Count"]
+    Compare -- Mismatch --> IncWrong["Increment Wrong Count"]
     AddScore --> Next[Next Question?]
     IncWrong --> Next[Next Question?]
     Next -- Yes --> Loop
-    Next -- No --> Calc[Calculate Percentage & Total Score]
-    Calc --> Save[Save to exam_results table]
+    Next -- No --> Calc["Calculate Percentage & Total Score"]
+    Calc --> Save["Save to exam_results table"]
     Save --> End([Redirect to Dashboard])
 ```
 
