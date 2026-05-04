@@ -1,0 +1,30 @@
+# NetBeans
+/build/
+/dist/
+/nbproject/private/
+/nbproject/Makefile-*.mk
+/nbproject/Package-*.bash
+
+# Tomcat (Downloaded by run_local.ps1)
+/tomcat/
+/tomcat.zip
+
+# Temporary files
+/java_files.txt
+
+# Log files
+*.log
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Database Binaries
+/mariadb-10.11.7-winx64/
+/mysql.zip

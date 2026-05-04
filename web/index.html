@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Examination System</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root {
+    --deep-purple: #3E1E68;
+    --white-bg: #ffffff;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--white-bg);
+    margin: 0;
+  }
+
+  /* Navbar */
+  .navbar {
+    background-color: var(--deep-purple);
+  }
+  .navbar .navbar-brand {
+    font-weight: 700;
+    color: var(--white-bg) !important;
+    font-size: 1.8rem;
+  }
+  .navbar .nav-link {
+    color: var(--white-bg) !important;
+    margin-right: 1rem;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .navbar .nav-link:hover {
+    color: #d8c4f0 !important;
+  }
+
+  /* Hero Section Split */
+  .hero-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 80px 50px;
+    background: var(--white-bg);
+  }
+  .hero-text {
+    flex: 1 1 500px;
+    padding-right: 30px;
+  }
+  .hero-text h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--deep-purple);
+  }
+  .hero-text p {
+    font-size: 1.3rem;
+    margin: 20px 0;
+    color: #555;
+  }
+  .hero-btns .btn {
+    margin-right: 15px;
+    padding: 12px 25px;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+  }
+  .btn-admin { background-color: #3E1E68; color: #fff; }
+  .btn-admin:hover { background-color: #5b3b95; transform: scale(1.05); color: #fff; }
+  .btn-teacher { background-color: #6a1b9a; color: #fff; }
+  .btn-teacher:hover { background-color: #8e24aa; transform: scale(1.05); color: #fff; }
+  .btn-student { background-color: #ab47bc; color: #fff; }
+  .btn-student:hover { background-color: #ba68c8; transform: scale(1.05); color: #fff; }
+
+  .hero-image {
+    flex: 1 1 400px;
+    text-align: center;
+  }
+  .hero-image img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Features Section */
+  .features-section {
+    padding: 60px 50px;
+  }
+  .features-section h2 {
+    color: var(--deep-purple);
+    font-weight: 900;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .feature-card {
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 15px;
+    background: #f9f9f9;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  }
+  .feature-icon {
+    font-size: 3rem;
+    color: var(--deep-purple);
+    margin-bottom: 15px;
+  }
+
+  /* Footer */
+  footer {
+    background-color: var(--deep-purple);
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  @media (max-width: 768px) {
+    .hero-section { flex-direction: column-reverse; text-align: center; }
+    .hero-text { padding-right: 0; }
+    .hero-btns .btn { margin-bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark ">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-mortarboard-fill"></i> Online Exam System
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="#features">
+            <i class="bi bi-list-check"></i> Features
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Make sure you include Bootstrap Icons CSS in <head> -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-text">
+    <h1>Online Examination System</h1>
+    <p>Conduct exams, manage results, and simplify online assessments for students, teachers, and admin.</p>
+    <div class="hero-btns" id="login">
+      <a href="adminLogin.jsp" class="btn btn-admin"><i class="fas fa-user-shield"></i> Admin</a>
+      <a href="teacherLogin.jsp" class="btn btn-teacher"><i class="fas fa-chalkboard-teacher"></i> Teacher</a>
+      <a href="studentLogin.jsp" class="btn btn-student"><i class="fas fa-user-graduate"></i> Student</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="img/bg.png" alt="Online Exam Illustration">
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+  <h2>Features</h2>
+  <div class="row g-4 text-center">
+    <div class="col-md-4">
+      <div class="feature-card">
+        <i class="fas fa-chalkboard-teacher feature-icon"></i>
+        <h5>Teacher Management</h5>
+        <p>Teachers can create exams, assign questions, and view results.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card">
+        <i class="fas fa-user-graduate feature-icon"></i>
+        <h5>Student Access</h5>
+        <p>Students can take assigned exams on scheduled dates only.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card">
+        <i class="fas fa-chart-line feature-icon"></i>
+        <h5>Results & Reports</h5>
+        <p>Admin and teachers can view student performance and generate reports.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
